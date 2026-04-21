@@ -6,113 +6,161 @@ import styles from "../style/main-page.module.css";
 
 export default function Topology() {
   const wrapRef = useRef<HTMLDivElement>(null);
-  const svgRef = useRef<SVGSVGElement>(null);
+  const svgRef  = useRef<SVGSVGElement>(null);
   const [collapsed, setCollapsed] = useState(false);
 
   useEffect(() => {
-    const drawLines = () => {
-      const wrap = wrapRef.current;
-      const svg = svgRef.current;
+    if (!document.getElementById("dashMoveStyle")) {
+      const style = document.createElement("style");
+      style.id = "dashMoveStyle";
+      style.textContent = `@keyframes dash { to { stroke-dashoffset: 28; } }`;
+      document.head.appendChild(style);
+    }
+  }, []);
 
-      if (!wrap || !svg) return;
-      if (collapsed) {
-        svg.innerHTML = "";
-        return;
-      }
+  useEffect(() => {
+   const drawLines = () => {
+  const wrap = wrapRef.current;
+  const svg  = svgRef.current;
+  if (!wrap || !svg) return;
 
-      svg.innerHTML = "";
+  svg.innerHTML = "";
+  if (collapsed) return;
 
-      const ocp = document.getElementById("ocp-node");
-      const nodes = ["apm", "nds", "db", "redis"];
+  const wrapRect = wrap.getBoundingClientRect();
 
-      if (!ocp) return;
-
-      const wrapRect = wrap.getBoundingClientRect();
-      const ocpRect = ocp.getBoundingClientRect();
-
-      const ocpX = ocpRect.left + ocpRect.width / 2 - wrapRect.left;
-      const ocpY = ocpRect.top + ocpRect.height / 2 - wrapRect.top;
-
-      nodes.forEach((id) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-
-        const node = el.querySelector("div");
-        if (!node) return;
-
-        const rect = node.getBoundingClientRect();
-        const x = rect.left + rect.width / 2 - wrapRect.left;
-        const y = rect.top + rect.height / 2 - wrapRect.top;
-
-        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        const offset = 80;
-
-        path.setAttribute(
-          "d",
-          `M${x},${y} C${x},${y - offset} ${ocpX},${ocpY - offset} ${ocpX},${ocpY}`
-        );
-        path.setAttribute("fill", "none");
-        path.setAttribute("stroke", "rgba(255,255,255,0.4)");
-        path.setAttribute("stroke-width", "2");
-        path.setAttribute("stroke-dasharray", "8 6");
-        path.style.animation = "dash 3s linear infinite";
-
-        svg.appendChild(path);
-      });
+  const getRect = (id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    return {
+      left: r.left - wrapRect.left,
+      right: r.right - wrapRect.left,
+      top: r.top - wrapRect.top,
+      bottom: r.bottom - wrapRect.top,
+      width: r.width,
+      height: r.height,
+      cx: r.left + r.width / 2 - wrapRect.left,
+      cy: r.top + r.height / 2 - wrapRect.top,
     };
+  };
 
-    setTimeout(drawLines, 100);
+  const ocp = getRect("ocp-node");
+  const apm = getRect("apm-node");
+  const nds = getRect("nds-node");
+  const db  = getRect("db-node");
+  const redis = getRect("redis-node");
+
+  if (!ocp || !apm || !nds || !db || !redis) return;
+
+  const mkPath = (d: string) => {
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", d);
+    p.setAttribute("fill", "none");
+    p.setAttribute("stroke", "rgba(255,255,255,0.4)");
+    p.setAttribute("stroke-width", "2");
+    p.setAttribute("stroke-dasharray", "8 6");
+    p.style.animation = "dash 3s linear infinite";
+    return p;
+  };
+
+  const drawCurve = (node: any) => {
+    const nx = node.cx;
+    const ny = node.cy;
+
+    const isLeft = nx < ocp.cx;
+
+    const ocpX = isLeft ? ocp.left : ocp.right;
+    const ocpY = ocp.cy;
+
+    const midX = (nx + ocpX) / 2;
+
+    const d = `
+      M ${nx} ${ny}
+      C ${midX} ${ny - 20},
+        ${midX} ${ocpY - 20},
+        ${ocpX} ${ocpY}
+    `;
+
+    svg.appendChild(mkPath(d));
+  };
+
+  // 🔥 Sama urutan dengan HTML
+  drawCurve(apm);
+  drawCurve(nds);
+  drawCurve(db);
+  drawCurve(redis);
+};
+
+    setTimeout(drawLines, 50);
+    setTimeout(drawLines, 300);
     window.addEventListener("resize", drawLines);
     return () => window.removeEventListener("resize", drawLines);
   }, [collapsed]);
 
-  // ===== HEADER =====
-  const TopologyHeader = () => (
-    <div className="flex items-center justify-between px-1 py-1 relative z-10">
-      <div>
-        <p className="font-bold text-white text-sm">Apps</p>
-        <p className="text-green-400 text-xs">100%</p>
-      </div>
-
-      <button onClick={() => setCollapsed(true)}>
-        Collapse
-      </button>
-    </div>
-  );
-
-  // ===== NODES =====
-  const TopologyNodes = () => (
-    <div className="flex justify-between mt-10">
-      <div id="apm"><Node label="APM" /></div>
-      <div id="nds"><Node label="NDS" /></div>
-      <div id="ocp"><div id="ocp-node"><Node label="OCP" /></div></div>
-      <div id="db"><Node label="Database" /></div>
-      <div id="redis"><Node label="Redis" /></div>
-    </div>
-  );
-
-  // ===== COLLAPSED =====
   if (collapsed) {
     return (
       <div
-        id="topology-collapsed"
+        id="top-section"
         onClick={() => setCollapsed(false)}
+        className="flex flex-col items-center cursor-pointer"
       >
         <Node label="Apps" />
       </div>
     );
   }
 
-  // ===== EXPANDED =====
   return (
     <div
-      id="top-section" // 🔥 PENTING
+      id="top-section"
       ref={wrapRef}
       className={`${styles.card} relative`}
     >
-      <svg ref={svgRef} className="absolute w-full h-full" />
-      <TopologyHeader />
-      <TopologyNodes />
+      <svg
+        ref={svgRef}
+        className="absolute inset-0 w-full pointer-events-none"
+        style={{ height: "100%", zIndex: 0, overflow: "visible" }}
+      />
+
+      {/* Header */}
+      <div className="flex items-center justify-between px-1 py-1 relative z-10">
+        <div>
+          <p className="font-bold text-white text-sm">Apps</p>
+          <p className="text-green-400 text-xs">100%</p>
+        </div>
+        <button
+          onClick={() => setCollapsed(true)}
+          className="flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium text-white hover:opacity-80 transition-opacity"
+          style={{
+            background: "rgba(255,255,255,0.08)",
+            border: "1px solid rgba(255,255,255,0.15)",
+            cursor: "pointer",
+          }}
+        >
+          <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+            <path
+              d="M2 2L5.5 5.5M11.5 2L8.5 5M2 11.5L5.5 8M11.5 11.5L8.5 8.5"
+              stroke="white" strokeWidth="1.8" strokeLinecap="round"
+            />
+          </svg>
+          Collapse
+        </button>
+      </div>
+
+      {/* OCP di tengah atas */}
+      <div className="flex justify-center mt-3 relative z-10">
+        <div id="ocp-node">
+          <Node label="OCP" />
+        </div>
+      </div>
+
+      {/* 4 node di bawah, rata kiri-kanan */}
+      <div className="flex justify-between mt-10 pb-2 relative z-10">
+        <div id="apm-node"><Node label="APM" /></div>
+        <div id="nds-node"><Node label="NDS" /></div>
+        <div id="db-node"><Node label="Database" /></div>
+        <div id="redis-node"><Node label="Redis" /></div>
+      </div>
     </div>
   );
 }

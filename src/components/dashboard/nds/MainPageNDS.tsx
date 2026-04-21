@@ -34,6 +34,7 @@ export default function MainPageNDS() {
         <br />
         <BottomSection/> 
         <AnomalyOverview/>
+        <br />
         <LatestAnomaly/>
         <Timeseries/>
       </div>

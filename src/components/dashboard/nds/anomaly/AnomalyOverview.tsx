@@ -1,13 +1,32 @@
 "use client";
+import { useState } from "react";
 
 export default function AnomalySection() {
+  const [openSection, setOpenSection] = useState(null);
+
+  const toggle = (section) => {
+    setOpenSection(openSection === section ? null : section);
+  };
+
+  const detailData = {
+    Security: [
+      "Security - Perangkat WAF",
+      "Perangkat FIREWALL",
+      "Perangkat SSLO",
+      "Log PANW",
+      "Log FORTI",
+    ],
+    Apps: ["Redis", "Log Transaksi BRImo", "Log APM BRImo", "OCP Service", "Database"],
+    Network: ["F5", "DNS Nslookup", "IVAT"],
+    Compute: ["Compute VM", "Compute Host", "Compute Datastore"],
+  };
+
   return (
     <div className="space-y-6 mt-6">
 
-      {/* ================= TOP GRID ================= */}
       <div className="grid grid-cols-2 gap-6">
 
-        {/* LEFT - DONUT */}
+        {/* LEFT */}
         <div className="bg-[#020817] border border-white/10 rounded-2xl p-6">
           <div className="flex justify-between items-center mb-4">
             <h2 className="text-lg font-semibold">Anomaly Overview</h2>
@@ -16,7 +35,7 @@ export default function AnomalySection() {
             </button>
           </div>
 
-          {/* DONUT */}
+          {/* DONUT (UNCHANGED) */}
           <div className="flex items-center gap-8">
             <div className="relative w-52 h-52 rounded-full border-[18px] border-orange-500">
               <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -25,7 +44,6 @@ export default function AnomalySection() {
               </div>
             </div>
 
-            {/* LEGEND */}
             <div className="text-sm space-y-2">
               <div className="flex justify-between gap-6">
                 <span className="text-red-400">Very High</span>
@@ -42,7 +60,7 @@ export default function AnomalySection() {
             </div>
           </div>
 
-          {/* TABLE MINI */}
+          {/* TABLE */}
           <div className="mt-6 text-sm">
             <div className="grid grid-cols-4 text-gray-400 mb-2">
               <span>Data Source</span>
@@ -51,18 +69,43 @@ export default function AnomalySection() {
               <span>Medium</span>
             </div>
 
-            {["Security", "Apps", "Network", "Compute"].map((item) => (
-              <div key={item} className="grid grid-cols-4 py-1">
-                <span>{item}</span>
-                <span>0</span>
-                <span>0</span>
-                <span>0</span>
+            {Object.keys(detailData).map((item) => (
+              <div key={item}>
+                {/* PARENT ROW */}
+                <div
+                  onClick={() => toggle(item)}
+                  className="grid grid-cols-4 py-2 cursor-pointer hover:bg-white/5 rounded-lg px-2"
+                >
+                  <span className="flex items-center gap-2">
+                    ▶ {item}
+                  </span>
+                  <span>0</span>
+                  <span>0</span>
+                  <span>0</span>
+                </div>
+
+                {/* CHILD ROWS */}
+                {openSection === item && (
+                  <div className="ml-4 border-l border-white/10 pl-3">
+                    {detailData[item].map((sub, i) => (
+                      <div
+                        key={i}
+                        className="grid grid-cols-4 py-1 text-gray-300"
+                      >
+                        <span className="text-xs">{sub}</span>
+                        <span>0</span>
+                        <span>0</span>
+                        <span>0</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>
         </div>
 
-        {/* RIGHT - HIGHLIGHTED */}
+        {/* RIGHT (UNCHANGED) */}
         <div className="bg-[#020817] border border-white/10 rounded-2xl p-6">
           <div className="flex justify-between items-center mb-4">
             <h2 className="text-lg font-semibold">Highlighted Anomalies</h2>
@@ -72,7 +115,6 @@ export default function AnomalySection() {
           </div>
 
           <div className="space-y-3 max-h-[300px] overflow-y-auto pr-2">
-
             {[
               { name: "BQ Dataset", id: "IDENT_001", sev: "High", count: 892 },
               { name: "GCS Storage", id: "IDENT_002", sev: "Medium", count: 456 },
@@ -96,13 +138,10 @@ export default function AnomalySection() {
                 </span>
               </div>
             ))}
-
           </div>
         </div>
       </div>
-
-      
-
     </div>
   );
 }
+<br />
