@@ -1,0 +1,613 @@
+.detail-component-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-height: 100vh;
+  background: #05061E;
+  padding: 0;
+}
+
+/* Breadcrumb Navigation */
+.detail-component-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #2e4992;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.detail-component-breadcrumb-link {
+  color: #AAB2C8;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.detail-component-breadcrumb-link:hover {
+  color: #fff;
+}
+
+.detail-component-breadcrumb-separator {
+  color: #AAB2C8;
+}
+
+.detail-component-breadcrumb-current {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Page Title */
+.detail-component-title {
+  color: #fff;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0;
+  padding: 0;
+}
+
+/* Controls Section */
+.detail-component-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 0px;
+}
+
+.detail-component-intro-text {
+  color: #AAB2C8;
+  font-size: 14px;
+  margin: 0;
+  flex: 1;
+}
+
+.detail-component-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* Panel Styling - Pembeda Background */
+.detail-component-panel {
+  background: #0b1129;
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid #0b1129;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.detail-component-cards-panel {
+  margin-bottom: 0px;
+}
+
+/* Monitoring Cards */
+.detail-component-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.detail-component-card {
+  background: #181F3A;
+  border: 1px solid #2A3552;
+  border-left: 4px solid;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.detail-component-card-selected {
+  background: #1F2845;
+  border: 1px solid #4A90E2;
+  border-left: 4px solid #4A90E2;
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+}
+
+.detail-component-card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.detail-component-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.detail-component-card-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #0F1629;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.detail-component-card-icon img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.detail-component-card-icon img.detail-component-card-icon-original {
+  filter: none;
+}
+
+.detail-component-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-component-card-title {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.detail-component-card-metrics {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+}
+
+.detail-component-card-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-component-card-metric-label {
+  color: #AAB2C8;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.detail-component-metric-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.detail-component-card-metric-value {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.detail-component-card-metric-value-anomaly {
+  color: #FE3839 !important;
+}
+
+/* Table Section */
+.detail-component-table-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: transparent;
+}
+
+.detail-component-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.detail-component-table-title {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.detail-component-data-source-select {
+  background: #1D4ED8;
+  border: 1px solid #1D4ED8;
+  border-radius: 8px;
+  color: #fff;
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.detail-component-data-source-select:hover {
+  border-color: #dadada;
+}
+
+.detail-component-data-source-select:focus {
+  border-color: #4A90E2;
+}
+
+/* Dropdown options panel - white background with black text */
+.detail-component-data-source-select option {
+  background: #FFFFFF;
+  color: #000000;
+}
+
+/* Table */
+.detail-component-table-wrapper {
+  background: rgba(15, 22, 41, 0.6);
+  border-radius: 8px;
+  overflow-x: auto;
+  overflow-y: auto;
+  border: 1px solid #2A3552;
+  max-height: 600px;
+  /* Limit to max 10 columns visible, each column ~150px */
+  /* Use min() to ensure it doesn't exceed viewport on smaller screens */
+  max-width: min(calc(12 * 150px), 100%);
+  width: 100%;
+}
+
+.detail-component-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: #fff;
+  /* Ensure table can expand beyond wrapper for scrolling */
+  min-width: max-content;
+}
+
+/* Sticky table header inside scrollable wrapper */
+.detail-component-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 5; /* keep above body cells */
+}
+
+/* Pagination */
+.detail-component-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding: 8px 4px 0 4px;
+  color: #AAB2C8;
+}
+
+.detail-component-page-size {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.detail-component-page-size select {
+  background: #181F3A;
+  border: 1px solid #2A3552;
+  border-radius: 6px;
+  color: #fff;
+  padding: 6px 10px;
+}
+
+.detail-component-range {
+  margin-left: 8px;
+}
+
+.detail-component-page-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.detail-component-page-btn {
+  background: #181F3A;
+  color: #fff;
+  border: 1px solid #2A3552;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.detail-component-page-btn.disabled,
+.detail-component-page-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.detail-component-page-index {
+  background: #0F1629;
+  border: 1px solid #2A3552;
+  border-radius: 6px;
+  color: #fff;
+  padding: 6px 12px;
+}
+
+.detail-component-page-index-input {
+  background: #0F1629;
+  border: 1px solid #2A3552;
+  border-radius: 6px;
+  color: #fff;
+  padding: 6px 12px;
+  width: 60px;
+  text-align: center;
+  outline: none;
+}
+
+.detail-component-table-th {
+  /* New distinct header background */
+  background: linear-gradient(180deg, #162245 0%, #0e1a39 100%);
+  color: #AAB2C8;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #3a476a;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s;
+  /* Set minimum width for columns to ensure consistent layout */
+  min-width: 120px;
+  white-space: nowrap;
+}
+
+.detail-component-table-th:hover {
+  background: #1b2a54;
+}
+
+.detail-component-sort-icon {
+  display: inline-block;
+  margin-left: 6px;
+  vertical-align: middle;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.detail-component-sort-icon-active {
+  opacity: 1;
+}
+
+.detail-component-table-tr {
+  transition: background-color 0.2s;
+}
+
+.detail-component-table-tr:hover {
+  background: #1F2845;
+}
+
+/* Row separators for readability */
+.detail-component-table-td {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #E5E7EB;
+  border-bottom: 1px solid #2A3552;
+  /* Set minimum width for columns to match header */
+  min-width: 120px;
+  white-space: nowrap;
+}
+
+.detail-component-table tbody tr:last-child .detail-component-table-td {
+  border-bottom: none;
+}
+
+/* End row separators */
+
+.detail-component-table-td-name {
+  color: #fff;
+  font-weight: 500;
+}
+
+.detail-component-table-td-high {
+  color: #FE3839;
+  font-weight: 700;
+}
+
+/* Severity coloring for metric cells */
+.detail-component-severity-1 {
+  color: #FBE83A; /* yellow */
+  font-weight: 700;
+}
+
+/* Severity coloring for metric cells */
+.detail-component-severity-2 {
+  color: #FFB302; /* orange */
+  font-weight: 700;
+}
+
+.detail-component-severity-3 {
+  color: #FE3839; /* red */
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .detail-component-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-component-controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .detail-component-controls-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .detail-component-table-wrapper {
+    overflow-x: auto;
+    /* On mobile, allow full width but still limit to 10 columns */
+    max-width: 100%;
+  }
+
+  .detail-component-table {
+    min-width: 800px;
+  }
+}
+
+/* Skeleton Loading */
+@keyframes detail-component-shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: calc(200px + 100%) 0; }
+}
+
+.detail-component-skeleton-bar {
+  display: inline-block;
+  height: 12px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #222B49 25%, #2F3A5C 37%, #222B49 63%);
+  background-size: 400px 100%;
+  animation: detail-component-shimmer 1.1s infinite linear;
+}
+
+.detail-component-skel-w-sm { width: 40%; }
+.detail-component-skel-w-md { width: 60%; }
+.detail-component-skel-w-lg { width: 80%; }
+.detail-component-skel-w-xl { width: 90%; }
+
+.detail-component-table-td .detail-component-skeleton-bar {
+  margin: 6px 0;
+}
+
+.detail-component-table-tr {
+  cursor: pointer;
+}
+
+/* Expand overlay panel */
+.detail-expand-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-expand-panel {
+  width: 1100px;
+  max-width: 95vw;
+  max-height: 90vh;
+  background: #0b1129;
+  border: 1px solid #1e2a4a;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.45);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.detail-expand-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  background: #0b1129;
+  border-bottom: 1px solid #1e2a4a;
+}
+
+.detail-expand-title {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.detail-expand-close {
+  background: #1a2343;
+  color: #ffffff;
+  border: 1px solid #2a3b6a;
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+.detail-expand-close:hover { background: #223057; }
+
+/* Ensure DropdownTime button in expand panel uses same styling as Identifier/Metrics buttons */
+.detail-expand-header .relative button.detail-component-data-source-select,
+.detail-expand-header button.detail-component-data-source-select {
+  background: #1D4ED8 !important;
+  border: 1px solid #1D4ED8 !important;
+  color: #fff !important;
+}
+
+.detail-expand-header .relative button.detail-component-data-source-select:hover,
+.detail-expand-header button.detail-component-data-source-select:hover {
+  border-color: #dadada !important;
+}
+
+.detail-expand-header .relative button.detail-component-data-source-select:focus,
+.detail-expand-header button.detail-component-data-source-select:focus {
+  border-color: #4A90E2 !important;
+}
+
+.detail-expand-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 18px;
+  border-bottom: 1px solid #1e2a4a;
+}
+.detail-expand-badge {
+  background: rgba(34, 197, 94, 0.1);
+  color: #a7f3d0;
+  border: 1px solid rgba(34,197,94,.3);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.detail-expand-content {
+  padding: 18px;
+  overflow: auto;
+}
+
+.detail-expand-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.detail-expand-card {
+  background: #0f1634;
+  border: 1px solid #223260;
+  border-radius: 10px;
+  padding: 16px;
+  min-height: 220px;
+}
+.detail-expand-panel,
+.detail-expand-content,
+.detail-expand-grid,
+.detail-expand-card {
+  /* Ensure no transform/zoom that can offset ApexCharts tooltip positions */
+  transform: none;
+}
+.detail-expand-card h4 {
+  margin: 0 0 10px 0;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.detail-expand-placeholder {
+  height: 160px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(42,53,82,.6), rgba(42,53,82,.2));
+  border: 1px dashed #2a3552;
+}
+
+/* Loading shimmer animation */
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+

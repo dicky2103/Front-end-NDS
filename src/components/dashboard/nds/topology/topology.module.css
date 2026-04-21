@@ -1,0 +1,92 @@
+.wrapper{
+  position: relative;
+  padding: 60px;
+  border-radius: 24px;
+
+  background: radial-gradient(circle at top,#0f172a,#020617);
+  border:1px solid rgba(34,197,94,0.2);
+}
+
+.row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  padding:0 60px;
+}
+
+/* POSISI KHUSUS */
+#ocp{
+  transform:translateY(-100px);
+}
+
+#apm,#nds,#db,#redis{
+  margin-top:150px;
+}
+
+/* NODE */
+.nodeWrap{
+  text-align:center;
+  color:white;
+}
+
+.node{
+  width:70px;
+  height:70px;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:24px;
+
+  background:linear-gradient(145deg,#22c55e,#16a34a);
+
+  position:relative;
+
+  animation:pulse 3s infinite;
+}
+
+/* GLOW */
+.node::before{
+  content:"";
+  position:absolute;
+  inset:-10px;
+  border-radius:20px;
+  background:radial-gradient(circle,rgba(34,197,94,0.4),transparent);
+  filter:blur(20px);
+}
+
+.node::after{
+  content:"";
+  position:absolute;
+  inset:-6px;
+  border-radius:20px;
+  background:rgba(34,197,94,0.3);
+  filter:blur(12px);
+}
+
+/* OCP */
+.big{
+  width:90px;
+  height:90px;
+  box-shadow:0 0 40px rgba(34,197,94,0.9);
+}
+
+/* TEXT */
+.text{
+  margin-top:10px;
+  font-size:14px;
+}
+
+/* ANIMASI */
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+}
+
+/* SVG */
+.svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}

@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  dashboard:
+    image: bda-dashboard:latest
+    container_name: bda-dashboard
+    restart: unless-stopped
+    networks:
+      - bda-app
+    # environment:
+    #   - NEXT_PUBLIC_API_URL=http://172.18.67.142/api/
+    ports:
+      - 3000:3000
+networks:
+  bda-app:
+    external: true

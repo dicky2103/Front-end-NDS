@@ -1,0 +1,22 @@
+/* BACKGROUND */
+.nds-app {
+  min-height: 100vh;
+  width: 100%;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  color: white;
+}
+
+html, body {
+  background: #020617;
+}
+
+/* override kalau parent putih */
+.nds-app * {
+  box-sizing: border-box;
+}
+/* SVG DASH ANIMATION */
+@keyframes dash {
+  to {
+    stroke-dashoffset: 56;
+  }
+}

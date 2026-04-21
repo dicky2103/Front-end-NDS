@@ -1,0 +1,407 @@
+/* Anomaly Insights Panel */
+.anomaly-insights-panel {
+  background: #060f2b;
+  border-radius: 20px;
+  padding: 32px;
+  margin-bottom: 32px;
+  box-shadow: 0 4px 24px 0 rgba(0,0,0,0.12);
+  width: 100%;
+  max-width: 100%;
+}
+
+.anomaly-insights-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.anomaly-insights-title-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.anomaly-insights-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  margin: 0;
+}
+
+.anomaly-insights-summary {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.summary-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #B0B8D1;
+}
+
+.summary-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.summary-item.resolving .summary-dot {
+  background-color: #2b67d8;
+}
+
+.summary-item.resolved .summary-dot {
+  background-color: #1ED760;
+}
+
+.anomaly-insights-navigation {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-arrow {
+  background: rgba(74, 144, 226, 0.2);
+  border: 1px solid rgba(74, 144, 226, 0.3);
+  color: #4A90E2;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+.nav-arrow:hover:not(:disabled) {
+  background: rgba(74, 144, 226, 0.3);
+  border-color: rgba(74, 144, 226, 0.5);
+  transform: translateY(-1px);
+}
+
+.nav-arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Anomaly Cards Container */
+.anomaly-cards-container {
+  display: flex;
+  gap: 24px; /* Fixed gap */
+  overflow: hidden;
+  margin-bottom: 20px;
+  justify-content: center;
+  padding: 0 16px;
+  width: 100%;
+}
+
+/* Individual Anomaly Card */
+.anomaly-card {
+  background: rgba(14, 26, 60, 0.8);
+  border-radius: 16px;
+  padding: 24px; /* Fixed padding */
+  flex: 1;
+  min-width: 0; /* Remove min-width constraint */
+  max-width: none; /* Remove max-width constraint */
+  width: calc((100% - 48px) / 3); /* Fixed: always 3 cards */
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(15px);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.anomaly-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--status-color, #4A90E2), transparent);
+}
+
+.anomaly-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px 0 rgba(0,0,0,0.2);
+  border-color: rgba(74, 144, 226, 0.3);
+}
+
+/* Anomaly Card Header */
+.anomaly-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.anomaly-status-indicator {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.anomaly-status-text {
+  color: #B0B8D1;
+  font-size: 12px;
+  font-weight: 500;
+  flex: 1;
+}
+
+.anomaly-application-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: none;
+  border: none;
+  margin-right: 12px;
+}
+
+.application-logo {
+  width: 35px;
+  height: 35px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: none;
+  padding: 0;
+}
+
+/* Anomaly Card Content */
+.anomaly-content {
+  margin-bottom: 16px;
+}
+
+.anomaly-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 8px 0;
+  line-height: 1.3;
+}
+
+.anomaly-description {
+  font-size: 13px;
+  color: #B0B8D1;
+  line-height: 1.4;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Anomaly Card Footer */
+.anomaly-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.anomaly-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.anomaly-duration {
+  color: #4A90E2;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.anomaly-action {
+  color: #B0B8D1;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.anomaly-severity-badge {
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Anomaly Insights Footer */
+.anomaly-insights-footer {
+  text-align: center;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.anomaly-count {
+  color: #B0B8D1;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.cards-per-view-info {
+  color: #6c757d;
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+/* Responsive Design - Keep card size consistent */
+@media (max-width: 1400px) {
+  .anomaly-cards-container {
+    gap: 24px; /* Keep same gap */
+  }
+  
+  .anomaly-card {
+    width: calc((100% - 48px) / 3); /* Always 3 cards */
+    padding: 24px; /* Keep same padding */
+  }
+}
+
+@media (max-width: 1200px) {
+  .anomaly-cards-container {
+    gap: 24px; /* Keep same gap */
+  }
+  
+  .anomaly-card {
+    width: calc((100% - 48px) / 3); /* Always 3 cards */
+    padding: 24px; /* Keep same padding */
+  }
+}
+
+@media (max-width: 992px) {
+  .anomaly-cards-container {
+    gap: 24px; /* Keep same gap */
+  }
+  
+  .anomaly-card {
+    width: calc((100% - 48px) / 3); /* Always 3 cards */
+    padding: 24px; /* Keep same padding */
+  }
+}
+
+@media (max-width: 768px) {
+  .anomaly-insights-panel {
+    padding: 24px;
+  }
+  
+  .anomaly-insights-header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  
+  .anomaly-cards-container {
+    flex-direction: column; /* Stack cards vertically on mobile */
+    gap: 24px; /* Keep same gap */
+    align-items: center;
+    padding: 0; /* Remove horizontal padding on mobile */
+  }
+  
+  .anomaly-card {
+    width: 100%; /* Full width on mobile */
+    max-width: 400px; /* Limit max width on mobile */
+    padding: 24px; /* Keep same padding */
+  }
+  
+  .anomaly-insights-navigation {
+    align-self: flex-end;
+  }
+  
+  .anomaly-insights-footer {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .anomaly-insights-panel {
+    padding: 20px;
+  }
+  
+  .anomaly-card {
+    padding: 24px; /* Keep same padding */
+  }
+}
+
+/* Custom Properties for Status Colors */
+.anomaly-card[data-status="resolving"] {
+  --status-color: #2b67d8;
+}
+
+.anomaly-card[data-status="resolved"] {
+  --status-color: #1ED760;
+}
+
+/* Animation for card entrance */
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.anomaly-card {
+  animation: slideInFromRight 0.3s ease-out;
+}
+
+/* Hover effects for interactive elements */
+.anomaly-card:hover .anomaly-status-indicator {
+  transform: scale(1.1);
+  transition: transform 0.2s ease;
+}
+
+.anomaly-card:hover .anomaly-application-badge {
+  transform: translateY(-1px);
+  transition: transform 0.2s ease;
+} 
+
+/* Responsive adjustments for 3 cards */
+@media (max-width: 1200px) {
+  .anomaly-cards-container {
+    gap: 16px; /* Slightly reduce gap on smaller screens */
+  }
+  
+  .anomaly-card {
+    width: calc((100% - 32px) / 3); /* Adjust width calculation */
+    padding: 18px; /* Reduce padding */
+  }
+}
+
+@media (max-width: 768px) {
+  .anomaly-cards-container {
+    flex-direction: column; /* Stack cards vertically on mobile */
+    gap: 16px;
+    align-items: center;
+    padding: 0; /* Remove horizontal padding on mobile */
+  }
+  
+  .anomaly-card {
+    width: 100%; /* Full width on mobile */
+    max-width: 400px; /* Limit max width on mobile */
+    padding: 20px; /* Restore padding for mobile */
+  }
+} 
